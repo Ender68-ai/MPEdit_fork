@@ -12,7 +12,7 @@
     "dependencies": {
         "@aws-sdk/client-s3": "^3.1127.0",
         "prompts": "^2.4.2",
-        "ws": "^8.18.0"
+        "ws": "^8.23.0"
     },
     "keywords": [
         "geometry-dash",
