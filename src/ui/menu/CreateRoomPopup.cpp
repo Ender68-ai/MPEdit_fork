@@ -21,7 +21,7 @@ namespace mpedit {
     bool CreateRoomPopup::init(MultiplayerMenuPopup* parent) {
         if (!BasePopup::init(300.f, 260.f)) return false;
         m_parentPopup = parent;
-        MultiplayerMenuPopup::showPatreon();
+        MultiplayerMenuPopup::checkUpdatesAndPatreon();
         
         this->setTitle("Create Room");
 
@@ -44,6 +44,7 @@ namespace mpedit {
             outInput = geode::TextInput::create(width, placeholder, "chatFont.fnt");
             outInput->setMaxCharCount(maxLen);
             outInput->setCommonFilter(filter);
+            outInput->setDisplayEmojis(false);
             wrapper->addChild(outInput);
             
             wrapper->updateLayout();
@@ -58,7 +59,9 @@ namespace mpedit {
         row->setLayout(RowLayout::create()->setGap(15.f));
         
         createLabeledInput(row, "Passcode", 112.5f, "(none)", 11, geode::CommonFilter::Uint, m_passInput);
+        m_passInput->setNumericMode(true);
         createLabeledInput(row, "Player limit", 112.5f, "Unlimited", 6, geode::CommonFilter::Uint, m_limitInput);
+        m_limitInput->setNumericMode(true);
         
         row->updateLayout();
         layoutNode->addChild(row);
@@ -127,7 +130,6 @@ namespace mpedit {
         
         std::string lim = m_limitInput->getString();
         if (!lim.empty()) {
-            // @geode-ignore(geode-alternative)
             settings.playerLimit = std::stoi(lim);
         } else {
             settings.playerLimit = 0;

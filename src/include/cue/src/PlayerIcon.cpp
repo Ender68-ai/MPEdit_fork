@@ -1,4 +1,4 @@
-#include <cue/PlayerIcon.hpp>
+#include "../include/cue/PlayerIcon.hpp"
 
 using namespace geode::prelude;
 

@@ -1,4 +1,4 @@
-#include <cue/RepeatingBackground.hpp>
+#include "../include/cue/RepeatingBackground.hpp"
 
 using namespace geode::prelude;
 

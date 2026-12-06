@@ -1,4 +1,4 @@
-#include <cue/Slider.hpp>
+#include "../include/cue/Slider.hpp"
 
 using namespace geode::prelude;
 

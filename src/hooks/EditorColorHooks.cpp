@@ -17,7 +17,7 @@
 #include "RevertManager.hpp"
 #include "ui/menu/MultiplayerMenuPopup.hpp"
 #include "ui/menu/CreateRoomPopup.hpp"
-#include "ui/QuickChatPopup.hpp"
+#include "ui/menu/ChatPopup.hpp"
 
 #include "ui/CursorNode.hpp"
 #include "ui/CursorOverlayNode.hpp"

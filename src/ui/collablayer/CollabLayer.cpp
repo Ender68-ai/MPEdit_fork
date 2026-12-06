@@ -78,7 +78,7 @@ bool CollabLayer::init() {
     // mode tag and buttons
 
     auto modeTag = Panel::create("", {winSize.width * 0.4f, 50.f});
-    modeTag->setPosition({winSize.width * 0.5f, winSize.height * 0.92f});
+    modeTag->setPosition({winSize.width * 0.65f, winSize.height * 0.97f});
     modeTag->setScale(0.8f);
 
 
@@ -231,7 +231,7 @@ bool CollabLayer::init() {
         m_publicRoomList = RoomList::create([this](P2PManager::RoomInfo const& room, std::string const& password) {
             this->onJoinRoom(room, password);
         });
-        m_publicRoomList->setPosition({winSize.width * 0.1f, winSize.height * 0.16f});
+        m_publicRoomList->setPosition({winSize.width * 0.5f, winSize.height * 0.4f});
         this->addChild(m_publicRoomList);
 
         auto refreshSprite = CCSprite::createWithSpriteFrameName("GJ_updateBtn_001.png");
@@ -302,7 +302,7 @@ void CollabLayer::onDiscord(CCObject*) {
 };
 
 void CollabLayer::onPatreon(CCObject*) {
-        MultiplayerMenuPopup::showPatreonPopup();
+        showPatreonNotice(0.f);
 };
 
 void CollabLayer::onWeb(CCObject*) {
@@ -311,7 +311,7 @@ void CollabLayer::onWeb(CCObject*) {
         "Visit our web page?",
         "Cancel", "Visit",
         [](auto, bool btn2) {
-            if (btn2) geode::utils::web::openLinkInBrowser("http://mpedit-web.duckdns.org:8001");
+            if (btn2) geode::utils::web::openLinkInBrowser("https://ender68.dpdns.org/mpedit/");
         }
     );
 };

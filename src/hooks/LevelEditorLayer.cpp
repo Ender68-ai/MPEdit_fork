@@ -7,6 +7,7 @@
 #include <Geode/binding/TeleportPortalObject.hpp>
 #include <Geode/utils/file.hpp>
 #include <Geode/loader/Dirs.hpp>
+#include <asp/fs/fs.hpp>
 
 #include "SessionManager.hpp"
 #include "P2PManager.hpp"
@@ -17,7 +18,6 @@
 #include "RevertManager.hpp"
 #include "ui/menu/MultiplayerMenuPopup.hpp"
 #include "ui/menu/CreateRoomPopup.hpp"
-#include "ui/QuickChatPopup.hpp"
 
 #include "ui/CursorNode.hpp"
 #include "ui/CursorOverlayNode.hpp"
@@ -124,8 +124,7 @@ namespace {
                 log::error("Failed to read compressed sync payload from temp file");
             }
 
-            std::error_code ec;
-            std::filesystem::remove(tempPath, ec);
+            asp::fs::remove(tempPath);
         }
 
         constexpr size_t MAX_CHUNK_BYTES = 10000;

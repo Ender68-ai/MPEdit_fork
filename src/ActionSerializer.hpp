@@ -4,7 +4,6 @@
 #include <vector>
 
 class GameObject;
-class ColorAction;
 
 namespace mpedit {
 
@@ -120,12 +119,12 @@ namespace mpedit {
         
         std::unordered_map<std::string, std::string> parseSaveString(std::string const& str);
         std::string buildSaveString(std::unordered_map<std::string, std::string> const& map);
+        std::vector<std::pair<std::string, std::string>> parseSaveStringOrdered(std::string const& str);
+        std::string buildSaveStringOrdered(std::vector<std::pair<std::string, std::string>> const& vec);
         void injectLocalStartPosState(ObjectData& remoteData, GameObject* localObj);
 
         bool hasDeepPropertyChanges(GameObject* obj, std::string const& oldSave, std::string const& newSave);
 
     }
-
-    ActionSerializer::ColorChannelData colorActionToData(ColorAction* action, int channelID);
 
 }

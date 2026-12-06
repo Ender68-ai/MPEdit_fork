@@ -1,4 +1,4 @@
-#include <AdvancedLabel.hpp>
+#include "../include/AdvancedLabel.hpp"
 
 #include <Geode/loader/GameEvent.hpp>
 #include <Geode/loader/Log.hpp>

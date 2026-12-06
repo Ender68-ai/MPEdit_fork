@@ -12,24 +12,31 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
         if (!LevelBrowserLayer::init(object))
             return false;
 
-        auto myLevelsMenu = this->getChildByID("my-levels-menu");
-        if (!myLevelsMenu) {
-            log::info("my-levels-menu was not found");
+        auto bottomMenu = this->getChildByID("bottom-menu");
+        if (!bottomMenu) {
+            log::info("bottom-menu was not found");
             return true;
         }
 
-        auto btnSprite = CCSprite::create("button2.png"_spr);
+        auto btnSprite = CCSprite::create("button.png"_spr);
         btnSprite->setScale(0.4f);
+        if (!btnSprite) {
+            log::info("button.png was not found");
+            btnSprite = CCSprite::create("logo.png"_spr);
+            btnSprite->setScale(0.1f);
+            return true;
+        }
+       
 
-        auto button = CCMenuItemSpriteExtra::create(
+        auto MPbutton = CCMenuItemSpriteExtra::create(
             btnSprite,
             this,
             menu_selector(MyLevelBrowserLayer::onMyButton)
         );
 
-        button->setPosition(25.f, 75.f);
+        MPbutton->setPosition(bottomMenu->getContentSize().width * 0.5f, 40.f);
 
-        myLevelsMenu->addChild(button);
+        bottomMenu->addChild(MPbutton);
 
         return true;
     }

@@ -1,4 +1,4 @@
-#include <cue/ProgressBar.hpp>
+#include "../include/cue/ProgressBar.hpp"
 
 using namespace geode::prelude;
 

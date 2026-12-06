@@ -154,16 +154,11 @@ namespace mpedit {
     void SessionManager::leaveSession() {
         if (!isInSession()) return;
 
-        // 1. Stop all networking first
         P2PManager::get().leaveSession();
         
-        // 2. Store callbacks before clearing state
         auto sessionEndedCallbacks = m_onSessionEnded;
-        
-        // 3. Clear network handlers and remote action handlers
         clearNetworkHandlers();
 
-        // 4. Reset all session state
         m_role = Role::None;
         m_roomCode.clear();
         m_localPlayerId = -1;
@@ -173,15 +168,9 @@ namespace mpedit {
         m_chatHistory.clear();
         RevertManager::get().clear();
 
-        // 5. Execute session ended callbacks (UI cleanup)
         for (auto& [id, cb] : sessionEndedCallbacks) {
             cb();
         }
-
-        // 6. Notify user
-        geode::queueInMainThread([]() {
-            geode::Notification::create("Left session", geode::NotificationIcon::Info)->show();
-        });
 
         log::info("SessionManager: Left session");
     }
@@ -211,6 +200,10 @@ namespace mpedit {
             return p->isViewOnly;
         }
         return false;
+    }
+
+    bool SessionManager::isDedicatedServer() const {
+        return P2PManager::get().isDedicatedServer();
     }
 
     void SessionManager::sendChatMessage(std::string const& message) {
@@ -341,6 +334,10 @@ namespace mpedit {
         m_onPlayerJoined[id] = std::move(cb);
     }
 
+    void SessionManager::onPlayerUpdated(void* id, PlayerCallback cb) {
+        m_onPlayerUpdated[id] = std::move(cb);
+    }
+
     void SessionManager::onPlayerLeft(void* id, PlayerCallback cb) {
         m_onPlayerLeft[id] = std::move(cb);
     }
@@ -364,6 +361,7 @@ namespace mpedit {
         m_onSessionStarted.erase(id);
         m_onSessionEnded.erase(id);
         m_onPlayerJoined.erase(id);
+        m_onPlayerUpdated.erase(id);
         m_onPlayerLeft.erase(id);
         m_onError.erase(id);
         m_onStatus.erase(id);
@@ -374,6 +372,7 @@ namespace mpedit {
         m_onSessionStarted.clear();
         m_onSessionEnded.clear();
         m_onPlayerJoined.clear();
+        m_onPlayerUpdated.clear();
         m_onPlayerLeft.clear();
         m_onError.clear();
         m_onStatus.clear();
@@ -461,7 +460,7 @@ namespace mpedit {
                     p.colorIndex = msg.colorIndex;
                     p.iconStr = msg.iconStr;
                     if (changed) {
-                        auto callbacks = m_onPlayerJoined;
+                        auto callbacks = m_onPlayerUpdated;
                         for (auto& [id, cb] : callbacks) cb(p);
                     }
                     return;

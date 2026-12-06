@@ -1,4 +1,4 @@
-#include <cue/LoadingCircle.hpp>
+#include "../include/cue/LoadingCircle.hpp"
 
 #include <Geode/utils/cocos.hpp>
 

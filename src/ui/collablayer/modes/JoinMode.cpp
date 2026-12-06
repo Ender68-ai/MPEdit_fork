@@ -126,18 +126,20 @@ bool RoomList::init(JoinCallback onJoin) {
 	status->setScale(0.6f);
 	addChild(status);
 
+	// Background NineSliceBox - centered in RoomList
 	auto bg = NineSliceBox::create(getContentSize().width, getContentSize().height);
 	bg->setPosition({0.f, 0.f});
-	addChild(bg, -1);
+	this->addChild(bg, -1);
 
-	m_scroll = ScrollLayer::create(getContentSize());
+	// ScrollLayer using winsize fractions (0.5 width, 0.4 height)
+	// RoomList is at winSize * 0.5f, 0.4f in CollabLayer, so we use RoomList's content size
+	auto scrollSize = CCSize{winSize.width * 0.5f, winSize.height * 0.4f};
+	m_scroll = ScrollLayer::create(scrollSize);
+	m_scroll->setAnchorPoint({0.5f, 0.5f});
+	m_scroll->setPosition(getContentSize() / 2.f);  // centered in RoomList
 	m_scroll->m_contentLayer->setLayout(ColumnLayout::create()->setGap(0.f)->setAxisReverse(true)->setAxisAlignment(AxisAlignment::End));
-	addChild(m_scroll);
+	this->addChild(m_scroll);
 
-	auto borders = ListBorders::create();
-	borders->setContentSize(getContentSize());
-	borders->setPosition(getContentSize() / 2.f);
-	addChild(borders);
 	fetchRooms();
 	return true;
 }
@@ -166,9 +168,11 @@ void RoomList::populateRooms(std::vector<P2PManager::RoomInfo> const& rooms) {
 		if (rooms.empty()) status->setString("No rooms found");
 	}
 	m_scroll->m_contentLayer->removeAllChildren();
-	m_scroll->m_contentLayer->setContentHeight(std::max(getContentSize().height, rooms.size() * 45.f));
+	auto winSize = CCDirector::sharedDirector()->getWinSize();
+	auto scrollSize = CCSize{winSize.width * 0.5f, winSize.height * 0.4f};
+	m_scroll->m_contentLayer->setContentHeight(std::max(scrollSize.height, rooms.size() * 45.f));
 	for (auto const& room : rooms) {
-		m_scroll->m_contentLayer->addChild(RoomCell::create(room, m_onJoin, getContentSize().width));
+		m_scroll->m_contentLayer->addChild(RoomCell::create(room, m_onJoin, scrollSize.width));
 	}
 	m_scroll->m_contentLayer->updateLayout();
 	m_scroll->scrollToTop();

@@ -1,4 +1,4 @@
-#include <cue/Util.hpp>
+#include "../include/cue/Util.hpp"
 #include <Geode/Geode.hpp>
 
 using namespace geode::prelude;
